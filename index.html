@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixelshift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="heart-box" aria-hidden="true"><span class="heart"></span></div>
+      <div>
+        <h1>Pixelshift</h1>
+        <p>Upload a picture and get a program that draws it in pixels.</p>
+      </div>
+    </header>
+
+    <section class="card" aria-labelledby="picture-title">
+      <h2 id="picture-title">Your picture</h2>
+
+      <button class="drop" id="drop" type="button">
+        <span class="plus" id="plus" aria-hidden="true">+</span>
+        <img class="thumb" id="thumb" alt="Preview of your picture" hidden>
+        <span class="drop-text">
+          <span class="drop-title" id="dropTitle">Choose a picture</span>
+          <span class="drop-hint" id="dropHint">or drop one here (JPG, PNG or WebP)</span>
+        </span>
+      </button>
+      <input type="file" id="file" accept="image/*" hidden>
+
+      <div class="option">
+        <label for="detail">Detail <output id="detailOut">48 pixels wide</output></label>
+        <input type="range" id="detail" min="16" max="120" step="4" value="48">
+      </div>
+
+      <button class="btn" id="convert" type="button" disabled>Convert</button>
+    </section>
+
+    <section class="card" aria-labelledby="program-title" id="results" aria-busy="false">
+      <div class="results-head">
+        <h2 id="program-title">Your program</h2>
+        <div class="tabs" role="tablist" aria-label="Result views">
+          <button class="tab" role="tab" id="tab-program" aria-controls="panel-program" aria-selected="true" type="button">Program</button>
+          <button class="tab" role="tab" id="tab-preview" aria-controls="panel-preview" aria-selected="false" type="button" tabindex="-1">Preview</button>
+        </div>
+      </div>
+
+      <div class="loading" id="loading" hidden>
+        <div class="loader" aria-hidden="true">
+          <span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span>
+          <span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span>
+          <span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span>
+          <span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span>
+        </div>
+        <p>Turning your picture into code…</p>
+      </div>
+
+      <div id="resultBody">
+        <div class="panel" id="panel-program" role="tabpanel" aria-labelledby="tab-program">
+          <p class="empty" id="empty">Your program will show up here after you press Convert.</p>
+          <div id="programWrap" hidden>
+            <div class="actions">
+              <button class="btn btn-small" id="copy" type="button">Copy</button>
+              <button class="btn btn-small" id="download" type="button">Download .py file</button>
+            </div>
+            <pre class="code" id="code" tabindex="0"></pre>
+            <p class="run-hint" id="runHint"></p>
+          </div>
+        </div>
+
+        <div class="panel" id="panel-preview" role="tabpanel" aria-labelledby="tab-preview" hidden>
+          <div class="preview-wrap">
+            <canvas id="previewCanvas" width="1" height="1"></canvas>
+            <p class="preview-note" id="previewNote">Convert a picture first, then its pixels show up here.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="sr-only" id="status" role="status"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
